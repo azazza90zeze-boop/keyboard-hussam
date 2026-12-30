@@ -9,6 +9,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: if [ -f keyboard-hussam.zip ]; then unzip -o keyboard-hussam.zip 'keyboard-hussam/*'; fi
+      - name: Signing key
+        env:
+          KS: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          test -n "$KS" || { echo "KEYSTORE_B64 secret is missing"; exit 1; }
+          echo "$KS" | base64 -d > keyboard-hussam/key.p12
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
